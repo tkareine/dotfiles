@@ -83,5 +83,11 @@ window-save-state = never
 
 macos-shortcuts = deny
 
+macos-titlebar-style = hidden
+
+# Compensate cutting content in rounded corners on macOS
+window-padding-x = 4
+window-padding-y = 4
+
 auto-update = check
 auto-update-channel = stable
