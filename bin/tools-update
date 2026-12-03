@@ -66,9 +66,9 @@ do_update_git_project() {
             exit "$ERROR_GIT_UNEXPECTED_BRANCH"
         fi
 
-        if ! git status -s | wc -l | grep -q '\<0\>'; then
+        if ! grep -q '\<0\>' <(git status --short | wc -l); then
             echo "unclean git working tree:" >&2
-            git status -s
+            git status --short
             exit "$ERROR_GIT_UNCLEAN_WORKING_TREE"
         fi
 
