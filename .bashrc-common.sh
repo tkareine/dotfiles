@@ -182,7 +182,11 @@ if tk_is_login_shell; then
     # Select Java if chjava is installed
     tk_cmd_exist chjava && chjava default
 
-    # Opt out Docker Sandbox analytics; see
+    # Docker Sandboxes: out out of analytics; see
     # https://docs.docker.com/ai/sandboxes/faq/
     export SBX_NO_TELEMETRY=1
+
+    # Docker Sandboxes: store agent skills at
+    # ~/.local/state/com.docker.sandboxes/sandboxes/agent-skills
+    export SANDBOXES_STORAGE_ROOT=~/.local
 fi
