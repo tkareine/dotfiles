@@ -150,7 +150,7 @@ if tk_is_login_shell; then
     # ShellCheck config
     export SHELLCHECK_OPTS="-e SC1090 -e SC1091"
 
-    # Choose default editor
+    # Choose the default editor
     export EDITOR
     if tk_cmd_exist emacsclient; then
         EDITOR=$(command -v emacsclient)
@@ -176,17 +176,21 @@ if tk_is_login_shell; then
     export GOBIN=~/.local/go/bin
     [[ -d $GOBIN ]] && export PATH=$GOBIN:"$PATH"
 
-    # Rust toolchain (`rustup`); see https://doc.rust-lang.org/cargo/guide/cargo-home.html
+    # Rust toolchain (`rustup`); see
+    # https://doc.rust-lang.org/cargo/guide/cargo-home.html
     [[ -d ~/.cargo/bin ]] && export PATH=~/.cargo/bin:"$PATH"
 
     # Select Java if chjava is installed
     tk_cmd_exist chjava && chjava default
 
-    # Docker Sandboxes: out out of analytics; see
-    # https://docs.docker.com/ai/sandboxes/faq/
+    # Docker Sandboxes: opt out of analytics; see
+    # https://docs.docker.com/ai/sandboxes/faq/#does-the-cli-collect-telemetry
     export SBX_NO_TELEMETRY=1
 
     # Docker Sandboxes: store agent skills at
-    # ~/.local/state/com.docker.sandboxes/sandboxes/agent-skills
+    # `~/.local/state/com.docker.sandboxes/sandboxes/agent-skills`
+    #
+    # See
+    # https://docs.docker.com/ai/sandboxes/faq/#which-storage-paths-are-used-when-running-as-root
     export SANDBOXES_STORAGE_ROOT=~/.local
 fi
