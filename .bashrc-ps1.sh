@@ -272,6 +272,16 @@ alias wtfdt='date '\''+%Y-%m-%dT%H:%M:%S%z (%Z W%W epoch=%s)'\'''
 
 alias tmuxm='tmux -CC new-session -A -s main'
 
+sbxdot() {
+    if [[ -z "${1:-}" ]]; then
+        tk_print_error "sbxdot(): expect sandbox name as the first argument"
+        return 1
+    fi
+    local sandbox_name=$1
+    shift
+    sbx run --name "$sandbox_name" "$@" -- --settings /home/agent/.claude/dotfiles-settings.json
+}
+
 # Install prompt command
 PROMPT_COMMAND=tk_prompt_command';'${PROMPT_COMMAND:+$'\n'$(tk_trim "$PROMPT_COMMAND")}
 [[ $TERM == xterm* ]] && PROMPT_COMMAND=$PROMPT_COMMAND$'\n'tk_set_title';'
