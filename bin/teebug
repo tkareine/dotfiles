@@ -17,10 +17,10 @@ set -euo pipefail
 out_file=$(mktemp ~/tmp/"${BASH_SOURCE##*/}".XXXXXX) || exit 2
 
 printt() {
-    [[ -z "${1:-}" ]] && {
-        printf "printt(): expects format string as the first argument\n" >&2
+    if [[ -z "${1:-}" ]]; then
+        printf "printt(): expect format string as the first argument\n" >&2
         exit 3
-    }
+    fi
     # shellcheck disable=SC2059
     printf "$@" >>"$out_file"
     # shellcheck disable=SC2059

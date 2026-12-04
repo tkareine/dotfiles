@@ -35,7 +35,7 @@ test_tk_trim() {
 }
 
 test_tk_cmd_exist_when_no_parameter() {
-    assert_fail_with 1 'tk_cmd_exist(): expects command name as the parameter' tk_cmd_exist
+    assert_fail_with 1 'tk_cmd_exist(): expect command name as the parameter' tk_cmd_exist
 }
 
 test_tk_cmd_exist_when_parameter() {
@@ -44,7 +44,7 @@ test_tk_cmd_exist_when_parameter() {
 }
 
 test_tk_fn_exist_when_no_parameter() {
-    assert_fail_with 1 'tk_fn_exist(): expects function name as the parameter' tk_fn_exist
+    assert_fail_with 1 'tk_fn_exist(): expect function name as the parameter' tk_fn_exist
 }
 
 test_tk_fn_exist_when_parameter() {
@@ -53,7 +53,7 @@ test_tk_fn_exist_when_parameter() {
 }
 
 test_tk_version_in_path_when_no_parameter() {
-    assert_fail_with 1 'tk_version_in_path(): expects path as the parameter' tk_version_in_path
+    assert_fail_with 1 'tk_version_in_path(): expect path as the parameter' tk_version_in_path
 }
 
 test_tk_version_in_path_when_parameter() {

@@ -91,7 +91,10 @@ EOF
 install_copy() {
     local source=$1 destination=$2
 
-    [[ $# -le 1 || -z $source || -z $destination ]] && print_error "install_copy(): expects source and destination as parameters" && return 1
+    if [[ $# -le 1 || -z $source || -z $destination ]]; then
+        print_error "install_copy(): expect source and destination as parameters"
+        return 1
+    fi
 
     if [[ -f $destination ]] && cmp -s "$source" "$destination"; then
         echo "installed already, skipping: $destination"
@@ -110,7 +113,10 @@ install_copy() {
 install_symlink() {
     local source=$1 target=$2
 
-    [[ $# -le 1 || -z $source || -z $target ]] && print_error "install_symlink(): expects source and target as parameters" && return 1
+    if [[ $# -le 1 || -z $source || -z $target ]]; then
+        print_error "install_symlink(): expect source and target as parameters"
+        return 1
+    fi
 
     if [[ -L $target && $(readlink "$target") = "$source" ]]; then
         echo "installed already, skipping: $target"
@@ -128,7 +134,10 @@ install_symlink() {
 }
 
 install_dotfiles_by_copying() {
-    [[ $# -le 0 ]] && print_error "install_dotfiles_by_copying(): expects file paths as parameters" && return 1
+    if [[ $# -le 0 ]]; then
+        print_error "install_dotfiles_by_copying(): expect file paths as parameters"
+        return 1
+    fi
 
     local file
     for file in "$@"; do
@@ -137,7 +146,10 @@ install_dotfiles_by_copying() {
 }
 
 install_dotfiles_by_symlinking() {
-    [[ $# -le 0 ]] && print_error "install_dotfiles_by_symlinking(): expects file paths as parameters" && return 1
+    if [[ $# -le 0 ]]; then
+        print_error "install_dotfiles_by_symlinking(): expect file paths as parameters"
+        return 1
+    fi
 
     local file
     for file in "$@"; do
@@ -146,7 +158,10 @@ install_dotfiles_by_symlinking() {
 }
 
 install_symlinks() {
-    [[ $# -le 0 || -z $1 ]] && print_error "install_symlinks(): expects reference to associated array name, where the array maps destination file paths to source file paths" && return 1
+    if [[ $# -le 0 || -z $1 ]]; then
+        print_error "install_symlinks(): expects reference to associated array name, where the array maps destination file paths to source file paths"
+        return 1
+    fi
 
     local -n asso_array_ref
     asso_array_ref=$1

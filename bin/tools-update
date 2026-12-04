@@ -22,7 +22,10 @@ trap 'cleanup SIGTERM' TERM
 trap 'cleanup SIGINT' INT
 
 cmd_exist() {
-    [[ -z $1 ]] && echo "cmd_exist(): expects command name as the parameter" >&2 && return "$ERROR_UPDATE_COMMAND_NOT_FOUND"
+    if [[ -z $1 ]]; then
+        echo "cmd_exist(): expect command name as the parameter" >&2
+        return "$ERROR_UPDATE_COMMAND_NOT_FOUND"
+    fi
     command -v "$1" &>/dev/null
 }
 

@@ -38,12 +38,18 @@ tk_trim() {
 }
 
 tk_cmd_exist() {
-    [[ -z ${1:-} ]] && tk_print_error "tk_cmd_exist(): expects command name as the parameter" && return 1
+    if [[ -z ${1:-} ]]; then
+        tk_print_error "tk_cmd_exist(): expect command name as the parameter"
+        return 1
+    fi
     command -v "$1" &>/dev/null
 }
 
 tk_fn_exist() {
-    [[ -z ${1:-} ]] && tk_print_error "tk_fn_exist(): expects function name as the parameter" && return 1
+    if [[ -z ${1:-} ]]; then
+        tk_print_error "tk_fn_exist(): expect function name as the parameter"
+        return 1
+    fi
     declare -F "$1" >/dev/null
 }
 
@@ -52,7 +58,10 @@ tk_is_login_shell() {
 }
 
 tk_version_in_path() {
-    [[ -z ${1:-} ]] && tk_print_error "tk_version_in_path(): expects path as the parameter" && return 1
+    if [[ -z ${1:-} ]]; then
+        tk_print_error "tk_version_in_path(): expect path as the parameter"
+        return 1
+    fi
     if [[ $1 =~ [/-]([[:digit:]]+(\.[[:digit:]]+)*) ]]; then
         echo "${BASH_REMATCH[1]}"
     fi

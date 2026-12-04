@@ -3,7 +3,10 @@
 set -euo pipefail
 
 assert_equal() {
-    [[ $# != 2 ]] && echo "assert_equal(): expects two arguments" >&2 && return 2
+    if [[ $# != 2 ]]; then
+        echo "assert_equal(): expect two arguments" >&2
+        return 2
+    fi
     local actual=$1
     local expected=$2
     if [[ $actual != "$expected" ]]; then
@@ -14,7 +17,10 @@ assert_equal() {
 
 assert_ok() {
     local cmd="$*"
-    [[ -z $cmd ]] && echo "assert_ok(): empty command" >&2 && return 2
+    if [[ -z $cmd ]]; then
+        echo "assert_ok(): empty command" >&2
+        return 2
+    fi
     [[ $- = *e* ]]
     local restore_errexit=$?
     set +e
@@ -29,7 +35,10 @@ assert_ok() {
 
 assert_fail() {
     local cmd="$*"
-    [[ -z $cmd ]] && echo "assert_fail(): empty command" >&2 && return 2
+    if [[ -z $cmd ]]; then
+        echo "assert_fail(): empty command" >&2
+        return 2
+    fi
     [[ $- = *e* ]]
     local restore_errexit=$?
     set +e
@@ -43,7 +52,10 @@ assert_fail() {
 }
 
 assert_fail_with() {
-    (($# < 3)) && echo "assert_fail_with(): expects at least 3 arguments" >&2 && return 2
+    if (($# < 3)); then
+        echo "assert_fail_with(): expect at least 3 arguments" >&2
+        return 2
+    fi
 
     local expected_status expected_stderr cmd actual_stderr
     expected_status=$1
@@ -52,7 +64,10 @@ assert_fail_with() {
     shift
     cmd="$*"
 
-    [[ -z $cmd ]] && echo "assert_fail_with(): empty command" >&2 && return 2
+    if [[ -z $cmd ]]; then
+        echo "assert_fail_with(): empty command" >&2
+        return 2
+    fi
 
     [[ $- = *e* ]]
     # shellcheck disable=SC2319
