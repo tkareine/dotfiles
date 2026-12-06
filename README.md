@@ -27,12 +27,12 @@ programming skills in shape.
 
 ## Setup highlights
 
-A screenshot from [iTerm2], showing the Bash prompt:
+A screenshot from [Ghostty], showing the Bash prompt inside a [tmux]
+session:
 
-<img src="https://github.com/tkareine/dotfiles/raw/master/images/bash-prompt-showcase-iterm2-v2.png" title="Bash prompt showcase in iTerm2" alt="Bash prompt showcase in iTerm2" width="615">
+<img src="https://github.com/tkareine/dotfiles/raw/master/images/bash-prompt-showcase-ghostty-v2.png" title="Bash prompt showcase in Ghostty and tmux" alt="Bash prompt showcase in Ghostty and tmux" width="637">
 
-The font in use is [Input][Input font]
-([customization](https://input.djr.com/download/?customize&fontSelection=fourStyleFamily&regular=InputMonoNarrow-Regular&italic=InputMonoNarrow-Italic&bold=InputMonoNarrow-Bold&boldItalic=InputMonoNarrow-BoldItalic&a=ss&g=ss&i=serifs_round&l=serifs_round&zero=0&asterisk=height&braces=straight&preset=default&line-height=1.2)).
+The font in use is [JetBrains Mono].
 
 ### Fast Bash start-up and prompt display time
 
@@ -147,11 +147,12 @@ chsh -s "$(brew --prefix)/bin/bash"
 [Emacs]: https://www.gnu.org/software/emacs/
 [GNU Bash]: https://www.gnu.org/software/bash/
 [GNU Global]: https://www.gnu.org/software/global/
+[Ghostty]: https://ghostty.org/
 [Homebrew install]: https://docs.brew.sh/Installation
 [Homebrew]: https://brew.sh/
-[Input font]: https://input.djr.com/
 [IntelliJ IDEA]: https://www.jetbrains.com/idea/
 [Java Development Kit]: https://openjdk.java.net/
+[JetBrains Mono]: https://www.jetbrains.com/lp/mono/
 [Mathias Bynens' .macos]: https://github.com/mathiasbynens/dotfiles/blob/master/.macos
 [Node.js]: https://nodejs.org/en/
 [Ruby]: https://www.ruby-lang.org/
@@ -160,6 +161,6 @@ chsh -s "$(brew --prefix)/bin/bash"
 [chnode]: https://github.com/tkareine/chnode
 [chruby]: https://github.com/postmodern/chruby
 [dotfiles-CI]: https://github.com/tkareine/dotfiles/actions/workflows/ci.yml
-[iTerm2]: https://www.iterm2.com/
 [my .emacs.d]: https://github.com/tkareine/emacs.d
+[tmux]: https://github.com/tmux/tmux
 [universal-ctags-optlib]: https://docs.ctags.io/en/latest/man/ctags-optlib.7.html
