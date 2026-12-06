@@ -6,7 +6,7 @@
 #
 # Reload Ghostty config with Cmd+Shift+<comma>
 
-command = /bin/sh -c '[ -x /opt/homebrew/bin/tmux ] && exec /opt/homebrew/bin/tmux || exec "$SHELL" -l'
+command = /bin/sh -c '[ -x /opt/homebrew/bin/tmux ] && exec /opt/homebrew/bin/tmux new-session -A -s main || exec "$SHELL" -l'
 
 font-family = JetBrains Mono
 font-style = Regular
