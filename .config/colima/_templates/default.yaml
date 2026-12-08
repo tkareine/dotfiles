@@ -1,0 +1,61 @@
+# Reference: https://colima.run/docs/configuration/
+
+runtime: docker
+
+cpu: 2
+
+# Unit: GiB
+disk: 100
+
+# Unit: GiB
+memory: 2
+
+arch: aarch64
+
+# See: https://lima-vm.io/docs/config/vmtype/vz/
+vmType: vz
+
+# See: https://lima-vm.io/docs/config/multi-arch/#rosetta
+rosetta: true
+binfmt: false
+
+# See: https://lima-vm.io/docs/config/mount/#virtiofs
+mountType: virtiofs
+
+# Reference:
+#
+# - https://docs.docker.com/reference/cli/dockerd/#daemon-configuration-file
+# - https://docs.docker.com/engine/logging/drivers/json-file/
+docker:
+  log-driver: json-file
+  log-opts:
+    compress: "true"
+    max-file: "5"
+    max-size: "10m"
+
+kubernetes:
+  enabled: false
+
+# Custom provisioning scripts
+provision: []
+
+mounts:
+  - location: ~/Projects
+    writable: true
+  - location: ~/Scratches
+    writable: true
+  - location: ~/tmp
+    writable: true
+
+# Set Docker context automatically on startup
+autoActivate: true
+
+# Disable SSH agent forwarding
+forwardAgent: false
+
+# Don't modify `~/.ssh/config` automatically. Add the following to the
+# file manually: `Include ${XDG_CONFIG_HOME}/colima/ssh_config`
+sshConfig: false
+
+# Use random available port
+sshPort: 0
