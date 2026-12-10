@@ -74,7 +74,7 @@ clipboard-paste-protection = true
 unfocused-split-fill = #262626
 split-divider-color = #262626
 
-shell-integration = detect
+shell-integration = none
 
 # Disable modifying cursor style via shell integration
 shell-integration-features = no-cursor
