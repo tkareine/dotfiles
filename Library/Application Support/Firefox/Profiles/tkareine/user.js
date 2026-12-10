@@ -13,10 +13,6 @@
 // We're overriding user preferences already, so we know the risks
 user_pref("browser.aboutConfig.showWarning", false);
 
-// For now, disable the new Nova UI design (too round, which is bad for
-// screen estate)
-user_pref("browser.nova.enabled", false);
-
 // Vertical tabs allow more content to be shown inside the tab and more
 // vertical space for the viewport
 user_pref("sidebar.verticalTabs", true);
