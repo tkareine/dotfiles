@@ -45,7 +45,7 @@ INSTALL_DOTFILES_BY_SYMLINKING_COMMON=(
     .irbrc
     .lein/profiles.clj
     .npmrc
-    .prettierrc.js
+    .prettierrc.mjs
     .psqlrc
     .ripgreprc
     .rustfmt.toml
