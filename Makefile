@@ -5,7 +5,7 @@ INSTALL_ARGS :=
 SHFMT_OPTS := --diff
 SHFMT_DOCKER_IMAGE := mvdan/shfmt:v3-alpine
 
-SHELLCHECK_OPTS := -s bash -e SC1090
+export SHELLCHECK_OPTS := -s bash -e SC1090
 SHELLCHECK_DOCKER_IMAGE := koalaman/shellcheck:stable
 
 RUBOCOP_CONFIG_FILE := .config/rubocop/config.yml
