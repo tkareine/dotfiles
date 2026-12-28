@@ -1,6 +1,6 @@
 # My dotfiles
 
-[![CI](https://github.com/tkareine/dotfiles/actions/workflows/ci.yml/badge.svg)][dotfiles-CI]
+[![CI](https://github.com/tkareine/dotfiles/actions/workflows/ci.yaml/badge.svg)][dotfiles-CI]
 
 Here is my public configuration for selected command line tools. I
 checkout this repository to computers I work with.
@@ -160,7 +160,7 @@ chsh -s "$(brew --prefix)/bin/bash"
 [bash-completion]: https://github.com/scop/bash-completion
 [chnode]: https://github.com/tkareine/chnode
 [chruby]: https://github.com/postmodern/chruby
-[dotfiles-CI]: https://github.com/tkareine/dotfiles/actions/workflows/ci.yml
+[dotfiles-CI]: https://github.com/tkareine/dotfiles/actions/workflows/ci.yaml
 [my .emacs.d]: https://github.com/tkareine/emacs.d
 [tmux]: https://github.com/tmux/tmux
 [universal-ctags-optlib]: https://docs.ctags.io/en/latest/man/ctags-optlib.7.html
