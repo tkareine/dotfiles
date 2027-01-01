@@ -38,7 +38,7 @@ if tk_is_color_term; then
     #
     # See:
     #
-    # * https://en.wikipedia.org/wiki/ANSI_escape_code#CSI_(Control_Sequence_Introducer)_sequences
+    # * https://en.wikipedia.org/wiki/ANSI_escape_code#Control_Sequence_Introducer_commands
     #
     # * https://www.gnu.org/software/bash/manual/bash.html#Controlling-the-Prompt-1
     tk__use_color_prompt=1
