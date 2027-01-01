@@ -1,3 +1,5 @@
+SHELL := bash
+
 CLEAN_FILES := $(foreach file,GPATH GRTAGS GTAGS TAGS,test/fixture/gtags/$(file))
 
 INSTALL_ARGS :=
@@ -19,7 +21,6 @@ TEST_DEBIAN_FILES := test/bash-test.sh test/gtags-test.sh test/yaml2json-test.sh
 TEST_DEBIAN_CONTAINER_IMAGE := debian!13
 
 .PHONY: help
-help: SHELL := bash
 help:
 	@echo -e "$(subst $(newline),\n,$(help_text))"
 
@@ -38,12 +39,10 @@ lint: shfmt shellcheck rubocop
 lint-docker: shfmt-docker shellcheck-docker rubocop-docker
 
 .PHONY: shfmt
-shfmt: SHELL := bash
 shfmt:
 	shfmt $(SHFMT_OPTS) $$(< .sh-files)
 
 .PHONY: shfmt-docker
-shfmt-docker: SHELL := bash
 shfmt-docker:
 	docker run \
 	    --rm \
@@ -53,12 +52,10 @@ shfmt-docker:
 	    $$(< .sh-files)
 
 .PHONY: shellcheck
-shellcheck: SHELL := bash
 shellcheck:
 	shellcheck $$(< .sh-files)
 
 .PHONY: shellcheck-docker
-shellcheck-docker: SHELL := bash
 shellcheck-docker:
 	docker run \
 	    --rm \
@@ -69,7 +66,6 @@ shellcheck-docker:
 	    $$(< .sh-files)
 
 .PHONY: rubocop
-rubocop: SHELL := bash
 rubocop:
 	rubocop --config "$(CURDIR)/$(RUBOCOP_CONFIG_FILE)" $$(< .rubocop-files)
 
