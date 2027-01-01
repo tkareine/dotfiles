@@ -97,7 +97,7 @@ $(TEST_BASH_CONTAINER_IMAGES):
 	    --volume "$(CURDIR):/work:ro" \
 	    --workdir /work \
 	    "$(subst !,:,$@)" \
-	    bash -c "$(subst $(newline),; ,$(test_bash_docker_cmds))"
+	    bash -c "$(subst $(newline),; ,$(test_bash_container_cmds))"
 
 .PHONY: test-debian-docker
 test-debian-docker:
@@ -109,7 +109,7 @@ test-debian-docker:
 	    --volume "$(CURDIR)/test/fixture:/work/test/fixture" \
 	    --workdir /work \
 	    "$(subst !,:,$(TEST_DEBIAN_CONTAINER_IMAGE))" \
-	    bash -c "$(subst $(newline),; ,$(test_debian_docker_cmds))"
+	    bash -c "$(subst $(newline),; ,$(test_debian_container_cmds))"
 
 define newline
 
@@ -122,13 +122,13 @@ gem install rubocop
 rubocop --config /work/$(RUBOCOP_CONFIG_FILE) $$(tr '\n' ' ' < .rubocop-files)
 endef
 
-define test_bash_docker_cmds
+define test_bash_container_cmds
 set -x
 ./install.sh -f $(INSTALL_ARGS)
 $(TEST_RUNNER) $(TEST_BASH_FILES)
 endef
 
-define test_debian_docker_cmds
+define test_debian_container_cmds
 set -x
 apt update
 apt install --yes --no-install-recommends --quiet make universal-ctags python-is-python3 python3-pygments global ruby
