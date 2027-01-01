@@ -16,7 +16,7 @@ TEST_FILES := $(wildcard test/*-test.sh)
 TEST_BASH_FILES := $(wildcard test/bash*-test.sh)
 TEST_BASH_CONTAINER_IMAGES := bash!5 bash!4.4
 TEST_DEBIAN_FILES := test/bash-test.sh test/gtags-test.sh test/yaml2json-test.sh
-TEST_DEBIAN_CONTAINER_IMAGE := debian!12
+TEST_DEBIAN_CONTAINER_IMAGE := debian!13
 
 .PHONY: help
 help: SHELL := bash
@@ -134,8 +134,8 @@ endef
 
 define test_debian_docker_cmds
 set -x
-apt-get update
-apt-get install --yes --no-install-recommends --quiet make universal-ctags python3-pygments global ruby
+apt update
+apt install --yes --no-install-recommends --quiet make universal-ctags python-is-python3 python3-pygments global ruby
 ./install.sh -f $(INSTALL_ARGS)
 bash --login -c '$(TEST_RUNNER) $(TEST_DEBIAN_FILES)'
 endef
